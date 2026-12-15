@@ -63,33 +63,33 @@ export const levels = [
   },
   {
     id: 5,
-    slug: "final-boss",
-    title: "LEVEL 5: FINAL BOSS",
-    subtitle: "AI Engineer & Founder",
-    script:
-      "What started as helping the clinics I worked for turned into something bigger.\n\nThrough SEO, I helped dental clinics reach the top of Google Search and strengthen their online presence.\n\nThat work grew into Cadiente Digital, my own business helping other companies grow through digital marketing, web development, and AI automation.",
-    outfit: "suit",
-    scene: "studio",
-    accentColor: "#ff2d78",
-  },
-  {
-    id: 6,
     slug: "ai-engineer",
-    title: "LEVEL 6: AI ENGINEER",
-    subtitle: "AI Engineer | Full-Stack Dev | Founder",
+    title: "LEVEL 5: AI ENGINEER",
+    subtitle: "AI Engineer | Full-Stack Dev",
     script:
-      "I also built DentalAI, bringing my software development background back into healthcare to solve real clinical problems.\n\nToday, I continue to build new projects, explore emerging technologies, and turn ideas into working products.\n\nThe kid who grew up fascinated by computers never stopped building. He just found new problems worth solving.",
+      "That is when I built DentalAI, bringing my software development background back into healthcare to solve real clinical problems.\n\nIt books appointments, drafts recall messages, and answers patient questions, taking on the repetitive work I used to do by hand.\n\nToday, I continue to build new projects, explore emerging technologies, and turn ideas into working products.",
     outfit: "terminal",
     scene: "terminal",
     accentColor: "#00e5ff",
+  },
+  {
+    id: 6,
+    slug: "final-boss",
+    title: "LEVEL 6: FINAL BOSS",
+    subtitle: "AI Engineer & Founder",
+    script:
+      "What started as helping the clinics I worked for turned into something bigger.\n\nThrough SEO, I helped dental clinics reach the top of Google Search and strengthen their online presence.\n\nThat work grew into Cadiente Digital, my own business helping other companies grow through digital marketing, web development, and AI automation.\n\nThe kid who grew up fascinated by computers never stopped building. He just found new problems worth solving.",
+    outfit: "suit",
+    scene: "studio",
+    accentColor: "#ff2d78",
     isFinalBoss: true,
   },
 
   // ─── Optional slot (disabled by default) ────────────────────────────────
   // {
-  //   id: 6,
+  //   id: 7,
   //   slug: "gov-it",
-  //   title: "LEVEL 6: PUBLIC SECTOR",
+  //   title: "LEVEL 7: PUBLIC SECTOR",
   //   subtitle: "Government IT / Software Development",
   //   script: "TODO: add script here.",
   //   outfit: "TODO",
