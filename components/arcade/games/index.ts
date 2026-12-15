@@ -4,7 +4,7 @@ import type { GameProps } from "./GameShell";
 
 const loaders = {
   1: () => import("./LeaveHomeGame").then((m) => m.LeaveHomeGame),
-  2: () => import("./CampusGame").then((m) => m.CampusGame),
+  2: () => import("./BuildGame").then((m) => m.BuildGame),
   3: () => import("./DentalGame").then((m) => m.DentalGame),
   4: () => import("./ScheduleGame").then((m) => m.ScheduleGame),
   5: () => import("./DentalAIGame").then((m) => m.DentalAIGame),

@@ -22,7 +22,7 @@ const hit = (x: number, y: number): string | null => {
 };
 
 // onTap fires when the pointer is released without having moved (a plain click or tap).
-export function useDrag<P>(onDrop: (payload: P, target: string | null) => void, onTap?: (payload: P) => void) {
+export function useDrag<P>(onDrop: (payload: P, target: string | null, point: { x: number; y: number }) => void, onTap?: (payload: P) => void) {
   const [drag, setDragState] = useState<DragInfo<P> | null>(null);
   const ref = useRef<DragInfo<P> | null>(null);
   const dropRef = useRef(onDrop);
@@ -56,7 +56,7 @@ export function useDrag<P>(onDrop: (payload: P, target: string | null) => void, 
       const d = ref.current;
       setDrag(null);
       if (!d) return;
-      if (d.moved) dropRef.current(d.payload, d.target);
+      if (d.moved) dropRef.current(d.payload, d.target, { x: d.x, y: d.y });
       else tapRef.current?.(d.payload);
     };
     window.addEventListener("pointermove", move);

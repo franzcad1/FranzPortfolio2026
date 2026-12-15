@@ -11,12 +11,14 @@ interface ShellProps extends GameProps {
   title: string;
   instructions: string;
   backdrop?: React.ReactNode;
+  // An optional line under the title that sets the scene or tells the story.
+  subtitle?: string;
   // CSS width for the header row. Games that size themselves to the viewport pass the same value they use for their content.
   contentWidth?: string;
   children: React.ReactNode;
 }
 
-export function GameShell({ title, instructions, accentColor, onSkip, backdrop, contentWidth = "min(100%, 640px)", children }: ShellProps) {
+export function GameShell({ title, instructions, accentColor, onSkip, backdrop, subtitle, contentWidth = "min(100%, 640px)", children }: ShellProps) {
   const ref = useRef<HTMLDivElement>(null);
 
   // Keep wheel/touch scrolling from moving the level snap container while playing.
@@ -65,7 +67,10 @@ export function GameShell({ title, instructions, accentColor, onSkip, backdrop, 
             <p className="text-[10px] tracking-widest mb-1" style={{ fontFamily: "var(--font-pixel)", color: accentColor, textShadow: "0 1px 0 #000" }}>
               {title}
             </p>
-            <p className="text-xs" style={{ color: "rgba(236,238,246,0.92)", lineHeight: 1.45 }}>{instructions}</p>
+            {subtitle && (
+              <p className="text-sm mb-1.5" style={{ color: "#fff", fontWeight: 600, lineHeight: 1.35 }}>{subtitle}</p>
+            )}
+            <p className="text-xs" style={{ color: "rgba(236,238,246,0.85)", lineHeight: 1.45 }}>{instructions}</p>
           </div>
           <button
             onClick={onSkip}

@@ -17,7 +17,7 @@ const RECALL_MS = 3000;
 const SCAN_MS = 280;
 
 // The stage grows with the window: as wide as the level's height allows, capped for huge screens.
-const WIDTH = "min(100%, calc((100svh - 260px) * 96 / 72), 940px)";
+const WIDTH = "min(100%, calc((100svh - 190px) * 96 / 72), 1100px)";
 
 const MESSAGES: Record<string, { text: string; understand: string; reply: string }> = {
   maria: { text: "Toothache since last night. Anything this morning??", understand: "She's in pain and needs the earliest opening.", reply: "You're in at 9:00 AM. Feel better soon!" },
@@ -47,6 +47,8 @@ const recallLine = (i: number) =>
   `Hi ${NAMES[i % NAMES.length]}, it's been ${MONTHS[(i * 3) % MONTHS.length]} months since your last ${KINDS[i % KINDS.length]}. Want a spot next week?`;
 
 const CSS = `
+@keyframes dai-nudge { 0%,100%{transform:translateX(0)} 50%{transform:translateX(-4px)} }
+@keyframes dai-ring { 0%,100%{box-shadow:inset 0 0 0 1px #7ff, 0 0 4px rgba(127,255,255,0.4)} 50%{box-shadow:inset 0 0 0 2px #7ff, 0 0 14px rgba(127,255,255,0.9)} }
 @keyframes dai-pop { 0%{transform:scale(0)} 60%{transform:scale(1.15)} 100%{transform:scale(1)} }
 @keyframes dai-blink { 0%,100%{opacity:1} 50%{opacity:0} }
 @keyframes dai-bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-1.5px)} }
@@ -300,20 +302,24 @@ export function DentalAIGame({ accentColor, onComplete, onSkip }: GameProps) {
           <div className="grid grid-cols-2 gap-3">
             {phase === "inbox" ? (
               <div>
-                <p style={{ ...px, fontSize: 6, color: "#7ec8ff", marginBottom: 3 }}>INBOX · {PATIENTS.length - handled.length} NEW</p>
+                <p style={{ ...px, fontSize: 6, color: busy ? "#7ec8ff" : "#ffe28a", marginBottom: 3, animation: busy ? undefined : "dai-blink 1.1s steps(2) infinite" }}>
+                  {busy ? "DENTALAI IS WORKING..." : "▼ CLICK A MESSAGE TO HAND IT TO DENTALAI"}
+                </p>
                 {PATIENTS.map((p) => {
                   const done = handled.includes(p.id);
                   const active = activeId === p.id;
+                  const firstOpen = !busy && PATIENTS.find((q) => !handled.includes(q.id))?.id === p.id;
                   return (
                     <button
                       key={p.id}
                       onClick={() => handle(p.id)}
                       disabled={done || busy}
-                      className="flex items-center gap-2 w-full text-left"
+                      className="relative flex items-center gap-2 w-full text-left"
                       style={{
                         height: 29, borderTop: "1px solid #1d4a68", color: "inherit", padding: "0 2px",
-                        background: active ? "rgba(127,255,255,0.14)" : "transparent",
+                        background: active ? "rgba(127,255,255,0.14)" : done || busy ? "transparent" : "rgba(127,255,255,0.05)",
                         opacity: done ? 0.4 : 1, cursor: done || busy ? "default" : "pointer",
+                        animation: firstOpen ? "dai-ring 1.1s ease-in-out infinite" : undefined,
                       }}
                     >
                       <PixelSprite rows={p.art} scale={1.5} />
@@ -324,6 +330,12 @@ export function DentalAIGame({ accentColor, onComplete, onSkip }: GameProps) {
                         </span>
                         {active && replying && <span style={{ animation: "dai-blink 0.5s steps(2) infinite", color: "#7ff" }}> ●●●</span>}
                       </span>
+                      {!done && !active && (
+                        <span className="shrink-0" style={{ ...px, fontSize: 6, color: "#06121c", background: busy ? "#3b6f8f" : "#7ff", border: "1px solid #0b3a52", padding: "3px 4px" }}>HANDLE ▶</span>
+                      )}
+                      {firstOpen && (
+                        <span aria-hidden="true" className="absolute" style={{ left: -13, top: 6, fontSize: 14, color: "#ffe28a", animation: "dai-nudge 0.7s ease-in-out infinite" }}>👉</span>
+                      )}
                     </button>
                   );
                 })}
@@ -417,30 +429,25 @@ export function DentalAIGame({ accentColor, onComplete, onSkip }: GameProps) {
   return (
     <GameShell
       title="LEVEL 5: DENTALAI"
-      instructions="Same four patients, new day. Let the assistant do the juggling."
+      instructions={speech}
       accentColor={accentColor}
       onComplete={onComplete}
       onSkip={onSkip}
       contentWidth={WIDTH}
       backdrop={<BackOfficeBackdrop />}
     >
-      <div className="select-none" style={{ width: WIDTH }}>
+      <div className="select-none relative" style={{ width: WIDTH }}>
         <div style={{ filter: "drop-shadow(0 8px 0 rgba(0,0,0,0.35))" }}>
           <MonitorDesk accent={accentColor} busy={busy}>{screen}</MonitorDesk>
         </div>
 
-        <div className="flex items-end gap-3 mt-3">
-          <div className="flex flex-col items-center shrink-0">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/sprites/Level5Idle.gif" alt="" aria-hidden="true" style={{ height: 64, imageRendering: "pixelated" }} />
-          </div>
-          <div className="flex-1 rounded p-2" style={{ background: "rgba(10,10,18,0.88)", border: "3px solid #141318", boxShadow: `inset 0 0 0 2px ${accentColor}66`, minHeight: 56 }}>
-            <p className="text-sm" style={{ color: "var(--fg)" }}>{speech}</p>
-          </div>
-          <div className="shrink-0 text-right" style={{ fontFamily: "var(--font-pixel)", fontSize: 7, color: accentColor, textShadow: "0 1px 0 #000", lineHeight: 1.8 }}>
-            <div>CLICKS {clicks}</div>
-            <div>AWKWARD CALLS 0</div>
-          </div>
+        {/* Score readout sits on the desk's wood edge instead of a row of its own */}
+        <div
+          className="absolute text-right pointer-events-none"
+          style={{ right: "3%", bottom: "1%", fontFamily: "var(--font-pixel)", fontSize: 7, color: "#fff", textShadow: "0 1px 0 #000", lineHeight: 1.8 }}
+        >
+          <div>CLICKS {clicks}</div>
+          <div>AWKWARD CALLS 0</div>
         </div>
       </div>
 
