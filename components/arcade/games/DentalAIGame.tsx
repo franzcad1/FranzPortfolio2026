@@ -17,7 +17,7 @@ const RECALL_MS = 3000;
 const SCAN_MS = 280;
 
 // The stage grows with the window: as wide as the level's height allows, capped for huge screens.
-const WIDTH = "min(100%, calc((100svh - 240px) * 96 / 72), 940px)";
+const WIDTH = "min(100%, calc((100svh - 260px) * 96 / 72), 940px)";
 
 const MESSAGES: Record<string, { text: string; understand: string; reply: string }> = {
   maria: { text: "Toothache since last night. Anything this morning??", understand: "She's in pain and needs the earliest opening.", reply: "You're in at 9:00 AM. Feel better soon!" },

@@ -109,6 +109,25 @@ export const MOM = makeSprite(16, 16, (d) => {
   d.rect(5, 12, 6, 1, "R");
 });
 
+// People waiting in the check-in queue.
+export const TRAVELERS = [
+  makeSprite(16, 16, (d) => {
+    d.rect(4, 1, 8, 3, "T"); d.rect(8, 3, 6, 1, "B"); d.rect(5, 4, 6, 6, "s");
+    d.px(6, 6, "k"); d.px(9, 6, "k"); d.px(7, 9, "k"); d.px(8, 9, "k");
+    d.rect(3, 10, 10, 5, "o"); d.rect(2, 11, 2, 4, "o"); d.rect(12, 11, 2, 4, "o"); d.rect(5, 10, 6, 1, "O");
+  }),
+  makeSprite(16, 16, (d) => {
+    d.rect(5, 0, 5, 2, "d"); d.rect(4, 2, 8, 3, "d"); d.rect(5, 4, 6, 6, "s");
+    d.px(6, 6, "k"); d.px(9, 6, "k"); d.px(7, 9, "R"); d.px(8, 9, "R");
+    d.rect(3, 10, 10, 5, "G"); d.rect(6, 10, 4, 2, "r"); d.rect(11, 12, 4, 3, "n");
+  }),
+  makeSprite(16, 16, (d) => {
+    d.rect(3, 2, 10, 2, "c"); d.rect(5, 0, 6, 3, "c"); d.rect(5, 4, 6, 6, "s");
+    d.px(6, 6, "k"); d.px(9, 6, "k"); d.rect(6, 8, 4, 1, "w"); d.px(7, 9, "R");
+    d.rect(3, 10, 10, 5, "l"); d.rect(2, 11, 2, 4, "l"); d.rect(12, 11, 2, 4, "l"); d.rect(7, 10, 2, 5, "L");
+  }),
+];
+
 export const AGENT = makeSprite(16, 16, (d) => {
   d.rect(4, 0, 8, 2, "B"); d.rect(3, 2, 10, 1, "d"); d.rect(4, 3, 8, 2, "d"); d.rect(5, 4, 6, 6, "s");
   d.px(6, 6, "k"); d.px(9, 6, "k"); d.px(7, 8, "R"); d.px(8, 8, "R");

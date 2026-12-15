@@ -24,7 +24,7 @@ const POWER_NAMES: Record<PowerKind, string> = {
 interface Particle { x: number; y: number; vx: number; vy: number; life: number; color: string }
 
 // Portrait stage, as tall as the level allows.
-const WIDTH = "min(100%, calc((100svh - 175px) * 3 / 4), 500px)";
+const WIDTH = "min(100%, calc((100svh - 195px) * 3 / 4), 500px)";
 const BAR = 26;
 
 export function PageClimbGame({ accentColor, onComplete, onSkip }: GameProps) {

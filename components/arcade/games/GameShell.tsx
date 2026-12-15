@@ -46,16 +46,26 @@ export function GameShell({ title, instructions, accentColor, onSkip, backdrop, 
       role="dialog"
       aria-label={title}
       className="absolute inset-0 z-30 overflow-hidden"
-      style={{ background: backdrop ? "#0d0d18" : "rgba(5,5,12,0.9)", touchAction: "none" }}
+      style={{ background: backdrop ? "#0d0d18" : "rgba(5,5,12,0.98)", touchAction: "none" }}
     >
       {backdrop}
       <div className="relative z-10 w-full h-full flex flex-col items-center justify-center px-4">
-        <div className="flex items-start justify-between mb-4" style={{ width: contentWidth }}>
+        <div
+          className="flex items-start justify-between mb-4"
+          style={{
+            width: contentWidth,
+            padding: "10px 12px",
+            background: "rgba(6,8,16,0.88)",
+            border: "2px solid #141318",
+            borderRadius: 4,
+            boxShadow: `0 0 0 1px ${accentColor}55, 0 6px 18px rgba(0,0,0,0.5)`,
+          }}
+        >
           <div>
-            <p className="text-[10px] tracking-widest mb-1" style={{ fontFamily: "var(--font-pixel)", color: accentColor }}>
+            <p className="text-[10px] tracking-widest mb-1" style={{ fontFamily: "var(--font-pixel)", color: accentColor, textShadow: "0 1px 0 #000" }}>
               {title}
             </p>
-            <p className="text-xs" style={{ color: "var(--fg-muted)" }}>{instructions}</p>
+            <p className="text-xs" style={{ color: "rgba(236,238,246,0.92)", lineHeight: 1.45 }}>{instructions}</p>
           </div>
           <button
             onClick={onSkip}
