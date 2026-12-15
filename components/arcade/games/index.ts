@@ -8,6 +8,7 @@ const loaders = {
   3: () => import("./DentalGame").then((m) => m.DentalGame),
   4: () => import("./ScheduleGame").then((m) => m.ScheduleGame),
   5: () => import("./DentalAIGame").then((m) => m.DentalAIGame),
+  6: () => import("./PageClimbGame").then((m) => m.PageClimbGame),
 };
 
 export const levelGames: Record<number, ComponentType<GameProps>> = {
@@ -16,6 +17,7 @@ export const levelGames: Record<number, ComponentType<GameProps>> = {
   3: dynamic(loaders[3], { ssr: false }),
   4: dynamic(loaders[4], { ssr: false }),
   5: dynamic(loaders[5], { ssr: false }),
+  6: dynamic(loaders[6], { ssr: false }),
 };
 
 // Warm the chunk so the game appears instantly when the player scrolls.
