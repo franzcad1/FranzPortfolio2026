@@ -6,6 +6,7 @@ import { DialogueBox } from "./DialogueBox";
 import { SceneBackground } from "./SceneBackground";
 import { useReducedMotion } from "@/lib/hooks/useReducedMotion";
 import { useSound } from "@/lib/hooks/useSound";
+import { levelGames, preloadGame } from "./games";
 import type { levels } from "@/content/content";
 
 type Level = (typeof levels)[number];
@@ -23,6 +24,83 @@ export function Level({ level, isActive, onVisible, onNext }: Props) {
   const [showScrollHint, setShowScrollHint] = useState(level.id === 1);
   const { playTransition } = useSound();
   const prevActive = useRef(false);
+  const Game = levelGames[level.id];
+  const [showGame, setShowGame] = useState(false);
+  const gameDone = useRef(false);
+
+  const handleDialogueDone = () => {
+    if (Game && !gameDone.current) {
+      setShowGame(true);
+      return;
+    }
+    onNext?.();
+  };
+
+  const [played, setPlayed] = useState(false);
+  const replaying = useRef(false);
+
+  const finishGame = () => {
+    gameDone.current = true;
+    setPlayed(true);
+    setShowGame(false);
+    if (replaying.current) {
+      replaying.current = false;
+      return;
+    }
+    onNext?.();
+  };
+
+  const replayGame = () => {
+    replaying.current = true;
+    setShowGame(true);
+  };
+
+  useEffect(() => {
+    preloadGame(level.id);
+  }, [level.id]);
+
+  // Scrolling down on a level with an unplayed game opens the game instead of moving to the next level.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !Game || !isActive) return;
+    const open = () => setShowGame(true);
+    // While the game is opening or open, swallow all scrolling so the snap container can't move on.
+    const onWheel = (e: WheelEvent) => {
+      if (showGame) {
+        e.preventDefault();
+      } else if (e.deltaY > 0 && !gameDone.current) {
+        e.preventDefault();
+        open();
+      }
+    };
+    let startY: number | null = null;
+    const onTouchStart = (e: TouchEvent) => { startY = e.touches[0].clientY; };
+    const onTouchMove = (e: TouchEvent) => {
+      if (showGame) {
+        e.preventDefault();
+      } else if (startY !== null && startY - e.touches[0].clientY > 30 && !gameDone.current) {
+        e.preventDefault();
+        startY = null;
+        open();
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.key === "ArrowDown" || e.key === "PageDown") && (showGame || !gameDone.current)) {
+        e.preventDefault();
+        if (!showGame) open();
+      }
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    el.addEventListener("touchstart", onTouchStart, { passive: true });
+    el.addEventListener("touchmove", onTouchMove, { passive: false });
+    window.addEventListener("keydown", onKey);
+    return () => {
+      el.removeEventListener("wheel", onWheel);
+      el.removeEventListener("touchstart", onTouchStart);
+      el.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [Game, isActive, showGame, ref]);
 
   useEffect(() => {
     if (isActive && !prevActive.current) playTransition();
@@ -116,7 +194,7 @@ export function Level({ level, isActive, onVisible, onNext }: Props) {
           <DialogueBox
             text={level.script}
             accentColor={level.accentColor}
-            onDone={onNext}
+            onDone={handleDialogueDone}
           />
         </motion.div>
       </div>
@@ -142,6 +220,27 @@ export function Level({ level, isActive, onVisible, onNext }: Props) {
             SCROLL TO SKIP
           </motion.p>
         </div>
+      )}
+
+      {Game && showGame && (
+        <Game accentColor={level.accentColor} onComplete={finishGame} onSkip={finishGame} />
+      )}
+
+      {Game && played && !showGame && (
+        <button
+          onClick={replayGame}
+          className="absolute bottom-2 right-3 md:right-6 z-20 px-2 py-1 transition-opacity opacity-40 hover:opacity-100 focus-visible:opacity-100"
+          style={{
+            fontFamily: "var(--font-pixel)",
+            fontSize: 8,
+            color: level.accentColor,
+            background: "rgba(10,10,18,0.6)",
+            border: `1px solid ${level.accentColor}66`,
+            cursor: "pointer",
+          }}
+        >
+          ↻ REPLAY GAME
+        </button>
       )}
 
       {/* Level number — corner watermark */}
