@@ -74,13 +74,20 @@ export function Level({ level, isActive, onVisible, onNext }: Props) {
       }
     };
     let startY: number | null = null;
+    let opening = false;
     const onTouchStart = (e: TouchEvent) => { startY = e.touches[0].clientY; };
     const onTouchMove = (e: TouchEvent) => {
-      if (showGame) {
+      if (showGame || opening) {
         e.preventDefault();
-      } else if (startY !== null && startY - e.touches[0].clientY > 30 && !gameDone.current) {
-        e.preventDefault();
-        startY = null;
+        return;
+      }
+      if (startY === null || gameDone.current) return;
+      const dy = startY - e.touches[0].clientY;
+      if (dy < 0) return;
+      // Block from the very first move: once a mobile browser has started a native scroll, preventDefault is ignored.
+      e.preventDefault();
+      if (dy > 30) {
+        opening = true;
         open();
       }
     };
