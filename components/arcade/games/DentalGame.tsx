@@ -109,7 +109,7 @@ export function DentalGame({ accentColor, onComplete, onSkip }: GameProps) {
       <div className="select-none flex flex-col items-center" style={{ width: WIDTH }}>
         {/* Hygienist's request */}
         <div className="flex items-end gap-3 w-full mb-3">
-          <div className="flex flex-col items-center shrink-0">
+          <div className="gm-hide flex flex-col items-center shrink-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/sprites/Level3Idle.gif" alt="" aria-hidden="true" style={{ height: 58, imageRendering: "pixelated" }} />
           </div>
@@ -144,7 +144,7 @@ export function DentalGame({ accentColor, onComplete, onSkip }: GameProps) {
           />
           {drag?.target === "hand" && <div className="absolute inset-0 pointer-events-none" style={{ background: `${accentColor}22` }} />}
 
-          <span className="absolute left-2 top-2 text-[8px] px-1.5 py-0.5" style={{ ...px, color: accentColor, background: "rgba(0,0,0,0.65)" }}>
+          <span className="gm-hide absolute left-2 top-2 text-[8px] px-1.5 py-0.5" style={{ ...px, color: accentColor, background: "rgba(0,0,0,0.65)" }}>
             LEO · UPPER FRONT TEETH
           </span>
           <span className="absolute right-2 top-2 text-[8px] px-1.5 py-0.5" style={{ ...px, color: "#fff", background: "rgba(0,0,0,0.65)" }}>
@@ -196,7 +196,7 @@ export function DentalGame({ accentColor, onComplete, onSkip }: GameProps) {
           />
         </div>
 
-        <div className="absolute inset-x-0 flex justify-center" style={{ top: 38, gap: "clamp(6px, 1.6vw, 20px)", padding: "0 3%", pointerEvents: "auto" }}>
+        <div className="gm-grid4 absolute inset-x-0 flex justify-center" style={{ top: 38, gap: "clamp(6px, 1.6vw, 20px)", padding: "0 3%", pointerEvents: "auto" }}>
           {INSTRUMENTS.map((item, i) => {
             const hovered = hoverId === item.id && !movingId;
             return (
@@ -228,7 +228,7 @@ export function DentalGame({ accentColor, onComplete, onSkip }: GameProps) {
 
                 {hovered && (
                   <div
-                    className="absolute pointer-events-none"
+                    className="gm-tip absolute pointer-events-none"
                     style={{
                       bottom: `calc(100% + 18px)`, width: 220, zIndex: 30,
                       ...(i === 0 ? { left: 0 } : i === last ? { right: 0 } : { left: "50%", transform: "translateX(-50%)" }),

@@ -37,6 +37,8 @@ export function PageClimbGame({ accentColor, onComplete, onSkip }: GameProps) {
   const imgRef = useRef<HTMLImageElement>(null);
   const dirRef = useRef<-1 | 0 | 1>(0);
   const keys = useRef({ left: false, right: false });
+  // Touch steering: how far (in game pixels) the player still has to travel to match the thumb.
+  const touch = useRef<{ id: number; lastX: number; pending: number } | null>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const modeRef = useRef<Mode>("intro");
   useEffect(() => {
@@ -90,6 +92,40 @@ export function PageClimbGame({ accentColor, onComplete, onSkip }: GameProps) {
     const rect = e.currentTarget.getBoundingClientRect();
     dirRef.current = e.clientX - rect.left < rect.width / 2 ? -1 : 1;
   };
+
+  // On touch, drag anywhere on the screen and the character follows the thumb.
+  useEffect(() => {
+    if (mode !== "play") return;
+    const down = (e: PointerEvent) => {
+      if (e.pointerType === "mouse" || touch.current) return;
+      if ((e.target as Element | null)?.closest?.("button, a")) return;
+      touch.current = { id: e.pointerId, lastX: e.clientX, pending: 0 };
+    };
+    const move = (e: PointerEvent) => {
+      const t = touch.current;
+      const w = stageRef.current?.getBoundingClientRect().width;
+      if (!t || t.id !== e.pointerId || !w) return;
+      const dx = ((e.clientX - t.lastX) * W * 1.5) / w;
+      t.lastX = e.clientX;
+      // Reversing drops any leftover travel so a direction change is instant.
+      if (dx * t.pending < 0) t.pending = 0;
+      t.pending = Math.max(-W / 2, Math.min(W / 2, t.pending + dx));
+    };
+    const up = (e: PointerEvent) => {
+      if (touch.current?.id === e.pointerId) touch.current = null;
+    };
+    window.addEventListener("pointerdown", down);
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", up);
+    return () => {
+      window.removeEventListener("pointerdown", down);
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", up);
+      touch.current = null;
+    };
+  }, [mode]);
 
   // The game loop.
   useEffect(() => {
@@ -342,7 +378,16 @@ export function PageClimbGame({ accentColor, onComplete, onSkip }: GameProps) {
       last = now;
       while (acc >= STEP) {
         if (!finished) {
-          stepWorld(state, dirRef.current, STEP);
+          const t = touch.current;
+          const dir = t ? Math.max(-2.2, Math.min(2.2, t.pending / 7)) : dirRef.current;
+          const prevX = state.p.x;
+          stepWorld(state, dir, STEP);
+          if (t) {
+            const moved = state.p.x - prevX;
+            // A big jump is a screen wrap or a respawn, not travel.
+            if (Math.abs(moved) < W / 2) t.pending -= moved;
+            if (Math.abs(t.pending) < 0.5) t.pending = 0;
+          }
           handle(state);
         }
         tickParts();
@@ -386,7 +431,7 @@ export function PageClimbGame({ accentColor, onComplete, onSkip }: GameProps) {
   return (
     <GameShell
       title="LEVEL 6: THE FINAL BOSS"
-      instructions="Climb from the bottom of the search results to the top. Hold left or right to steer."
+      instructions="Climb from the bottom of the search results to the top. Use the arrow keys, or drag your thumb to steer."
       accentColor={accentColor}
       onComplete={onComplete}
       onSkip={onSkip}
@@ -399,8 +444,8 @@ export function PageClimbGame({ accentColor, onComplete, onSkip }: GameProps) {
           width: WIDTH, aspectRatio: "3 / 4", border: "4px solid #141318",
           boxShadow: `0 0 0 2px ${accentColor}55, 0 6px 0 rgba(0,0,0,0.4)`, background: "#fff", touchAction: "none",
         }}
-        onPointerDown={(e) => { if (mode === "play") pointerDir(e); }}
-        onPointerMove={(e) => { if (mode === "play" && e.buttons > 0) pointerDir(e); }}
+        onPointerDown={(e) => { if (mode === "play" && e.pointerType === "mouse") pointerDir(e); }}
+        onPointerMove={(e) => { if (mode === "play" && e.pointerType === "mouse" && e.buttons > 0) pointerDir(e); }}
         onPointerUp={() => { dirRef.current = keys.current.left === keys.current.right ? 0 : keys.current.left ? -1 : 1; }}
         onPointerLeave={() => { dirRef.current = 0; }}
       >
@@ -441,7 +486,7 @@ export function PageClimbGame({ accentColor, onComplete, onSkip }: GameProps) {
             <p className="text-sm mb-4" style={{ color: "var(--fg)" }}>
               Your client is buried at the bottom of the search results. Climb to the local top 3. Grab boosts, dodge the algorithm, and don&apos;t trust the ads.
             </p>
-            <p className="text-xs mb-5" style={{ color: "var(--fg-muted)" }}>Arrow keys or A / D to steer. On a phone, hold the left or right side of the screen.</p>
+            <p className="text-xs mb-5" style={{ color: "var(--fg-muted)" }}>Arrow keys or A / D to steer. On a phone, drag your thumb anywhere to steer.</p>
             <button onClick={startPlay} style={primary}>START CLIMBING</button>
           </>,
         )}

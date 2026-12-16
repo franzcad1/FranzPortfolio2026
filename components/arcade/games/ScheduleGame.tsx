@@ -7,8 +7,8 @@ import { FrontDesk } from "./FrontDesk";
 import { useDrag } from "./useDrag";
 import { PATIENTS, SLOT_LABELS, patientById } from "./clinicArt";
 
-const OPEN_FIRST_MS = 900;
-const OPEN_EVERY_MS = 1500;
+const OPEN_FIRST_MS = 400;
+const OPEN_EVERY_MS = 650;
 
 // The hallway is a 2:1 panorama: as wide as the screen allows, and no taller than fits above the desk.
 const WIDTH = "min(100%, calc((100svh - 290px) * 2), 1120px)";
@@ -51,7 +51,7 @@ export function ScheduleGame({ accentColor, onComplete, onSkip }: GameProps) {
     for (let i = 0; i < SLOT_LABELS.length; i++) {
       later(() => setOpened((o) => [...o, i]), OPEN_FIRST_MS + i * OPEN_EVERY_MS);
     }
-    later(() => setFinished(true), OPEN_FIRST_MS + SLOT_LABELS.length * OPEN_EVERY_MS + 900);
+    later(() => setFinished(true), OPEN_FIRST_MS + SLOT_LABELS.length * OPEN_EVERY_MS + 500);
   };
 
   const book = (id: string, slot: number) => {
@@ -64,7 +64,7 @@ export function ScheduleGame({ accentColor, onComplete, onSkip }: GameProps) {
       setPlaced(next);
       showBubble(id, patient.happy, false);
       setLine(`${patient.name} is booked for ${SLOT_LABELS[slot]}.`);
-      if (Object.keys(next).length === PATIENTS.length) later(runTheDay, 2400);
+      if (Object.keys(next).length === PATIENTS.length) later(runTheDay, 1300);
     } else {
       setMistakes((m) => m + 1);
       setStomp({ id, key: Date.now() });

@@ -248,7 +248,7 @@ export function CheckInScene({ shown, limit, overweight, approved, packed, binOv
       {agentLine && (
         <div
           key={agentKey}
-          className="absolute pointer-events-none"
+          className="gm-bubble absolute pointer-events-none"
           style={{
             left: `${((AGENT_X - 2) / VW) * 100}%`, top: `${((AGENT_Y - 16 * AGENT_S - 2) / VH) * 100}%`, maxWidth: 240, zIndex: 5,
             transform: "translate(-50%, -100%)", animation: "ck-bubble 0.3s ease-out forwards",
@@ -262,7 +262,7 @@ export function CheckInScene({ shown, limit, overweight, approved, packed, binOv
       {queueBubble && (
         <div
           key={queueBubble.key}
-          className="absolute pointer-events-none"
+          className="gm-bubble absolute pointer-events-none"
           style={{
             left: `${(QUEUE[1][0] / VW) * 100}%`, top: `${((QUEUE[1][1] - 16 * QUEUE[1][2] - 2) / VH) * 100}%`, maxWidth: 200, zIndex: 6,
             transform: "translate(-50%, -100%)", animation: "ck-bubble 0.3s ease-out forwards",

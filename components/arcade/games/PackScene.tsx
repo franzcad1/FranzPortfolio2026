@@ -304,7 +304,7 @@ export function PackScene({ packed, lastId, lastKey, hiddenId, weight, tier, clo
       {bubble && (
         <div
           key={bubble.key}
-          className="absolute pointer-events-none"
+          className="gm-bubble absolute pointer-events-none"
           style={{
             left: `${((MOM_X - 8) / VW) * 100}%`, top: `${((MOM_Y - 16 * MOM_S - 2) / VH) * 100}%`, maxWidth: 230, zIndex: 5,
             transform: "translate(-50%, -100%)", animation: "pk-bubble 0.3s ease-out forwards",

@@ -43,7 +43,7 @@ export function ItemDresser({ mode, packed, movingId, hoverId, flyingId, accent,
         {mode === "pack" ? "YOUR THINGS" : "IN YOUR BAG"}
       </p>
 
-      <div className="absolute inset-x-0 flex justify-center" style={{ top: 36, gap: "clamp(2px, 1vw, 12px)", padding: "0 2%", pointerEvents: "auto" }}>
+      <div className="gm-grid6 absolute inset-x-0 flex justify-center" style={{ top: 36, gap: "clamp(2px, 1vw, 12px)", padding: "0 2%", pointerEvents: "auto" }}>
         {items.map((item, i) => {
           const isPacked = mode === "pack" && packed.includes(item.id);
           const hovered = hoverId === item.id && !movingId;
@@ -68,7 +68,7 @@ export function ItemDresser({ mode, packed, movingId, hoverId, flyingId, accent,
 
               {hovered && (
                 <div
-                  className="absolute pointer-events-none"
+                  className="gm-tip absolute pointer-events-none"
                   style={{
                     bottom: "calc(100% + 18px)", width: 230, zIndex: 30,
                     ...(i === 0 ? { left: 0 } : last ? { right: 0 } : { left: "50%", transform: "translateX(-50%)" }),

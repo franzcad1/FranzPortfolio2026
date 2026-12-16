@@ -135,7 +135,7 @@ export function createState(level: Level): State {
 
 export const progress = (s: State) => clamp(-s.best / s.level.height, 0, 1);
 
-export function stepWorld(s: State, dir: -1 | 0 | 1, dt: number) {
+export function stepWorld(s: State, dir: number, dt: number) {
   const { level: lv, p } = s;
   s.t += dt;
   s.events = [];

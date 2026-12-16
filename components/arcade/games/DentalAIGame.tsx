@@ -47,8 +47,6 @@ const recallLine = (i: number) =>
   `Hi ${NAMES[i % NAMES.length]}, it's been ${MONTHS[(i * 3) % MONTHS.length]} months since your last ${KINDS[i % KINDS.length]}. Want a spot next week?`;
 
 const CSS = `
-@keyframes dai-nudge { 0%,100%{transform:translateX(0)} 50%{transform:translateX(-4px)} }
-@keyframes dai-ring { 0%,100%{box-shadow:inset 0 0 0 1px #7ff, 0 0 4px rgba(127,255,255,0.4)} 50%{box-shadow:inset 0 0 0 2px #7ff, 0 0 14px rgba(127,255,255,0.9)} }
 @keyframes dai-pop { 0%{transform:scale(0)} 60%{transform:scale(1.15)} 100%{transform:scale(1)} }
 @keyframes dai-blink { 0%,100%{opacity:1} 50%{opacity:0} }
 @keyframes dai-bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-1.5px)} }
@@ -308,7 +306,6 @@ export function DentalAIGame({ accentColor, onComplete, onSkip }: GameProps) {
                 {PATIENTS.map((p) => {
                   const done = handled.includes(p.id);
                   const active = activeId === p.id;
-                  const firstOpen = !busy && PATIENTS.find((q) => !handled.includes(q.id))?.id === p.id;
                   return (
                     <button
                       key={p.id}
@@ -319,7 +316,6 @@ export function DentalAIGame({ accentColor, onComplete, onSkip }: GameProps) {
                         height: 29, borderTop: "1px solid #1d4a68", color: "inherit", padding: "0 2px",
                         background: active ? "rgba(127,255,255,0.14)" : done || busy ? "transparent" : "rgba(127,255,255,0.05)",
                         opacity: done ? 0.4 : 1, cursor: done || busy ? "default" : "pointer",
-                        animation: firstOpen ? "dai-ring 1.1s ease-in-out infinite" : undefined,
                       }}
                     >
                       <PixelSprite rows={p.art} scale={1.5} />
@@ -332,9 +328,6 @@ export function DentalAIGame({ accentColor, onComplete, onSkip }: GameProps) {
                       </span>
                       {!done && !active && (
                         <span className="shrink-0" style={{ ...px, fontSize: 6, color: "#06121c", background: busy ? "#3b6f8f" : "#7ff", border: "1px solid #0b3a52", padding: "3px 4px" }}>HANDLE ▶</span>
-                      )}
-                      {firstOpen && (
-                        <span aria-hidden="true" className="absolute" style={{ left: -13, top: 6, fontSize: 14, color: "#ffe28a", animation: "dai-nudge 0.7s ease-in-out infinite" }}>👉</span>
                       )}
                     </button>
                   );
@@ -436,14 +429,14 @@ export function DentalAIGame({ accentColor, onComplete, onSkip }: GameProps) {
       contentWidth={WIDTH}
       backdrop={<BackOfficeBackdrop />}
     >
-      <div className="select-none relative" style={{ width: WIDTH }}>
+      <div className="gm-monitor select-none relative" style={{ width: WIDTH }}>
         <div style={{ filter: "drop-shadow(0 8px 0 rgba(0,0,0,0.35))" }}>
           <MonitorDesk accent={accentColor} busy={busy}>{screen}</MonitorDesk>
         </div>
 
         {/* Score readout sits on the desk's wood edge instead of a row of its own */}
         <div
-          className="absolute text-right pointer-events-none"
+          className="gm-hide absolute text-right pointer-events-none"
           style={{ right: "3%", bottom: "1%", fontFamily: "var(--font-pixel)", fontSize: 7, color: "#fff", textShadow: "0 1px 0 #000", lineHeight: 1.8 }}
         >
           <div>CLICKS {clicks}</div>

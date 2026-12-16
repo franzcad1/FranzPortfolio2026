@@ -84,7 +84,7 @@ export function SearchVictory({ site, accent, onContinue }: Props) {
   );
 
   return (
-    <div className="sv absolute inset-0 z-40 overflow-y-auto" style={{ background: "rgba(5,5,12,0.95)" }}>
+    <div className="sv gm-serp absolute inset-0 z-40 overflow-y-auto overflow-x-hidden" style={{ background: "rgba(5,5,12,0.95)" }}>
       <style>{CSS}</style>
 
       {/* Sunburst rays behind everything */}

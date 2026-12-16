@@ -34,7 +34,7 @@ export function PartsDesk({ remaining, selected, movingPiece, hoverPart, setHove
   const btn: React.CSSProperties = { fontFamily: "var(--font-pixel)", fontSize: 8, padding: "9px 12px", border: "3px solid #141318", cursor: locked ? "default" : "pointer", opacity: locked ? 0.5 : 1, whiteSpace: "nowrap" };
 
   return (
-    <div className="pd" aria-label="Parts desk" style={{ position: "absolute", left: "50%", bottom: 0, transform: "translateX(-50%)", width: "min(98%, 1080px)", height: 176, zIndex: 20, pointerEvents: "none" }}>
+    <div className="pd gm-parts-desk" aria-label="Parts desk" style={{ position: "absolute", left: "50%", bottom: 0, transform: "translateX(-50%)", width: "min(98%, 1080px)", height: 176, zIndex: 20, pointerEvents: "none" }}>
       <style>{CSS}</style>
 
       {/* Desk top in perspective, running off the bottom edge */}
@@ -53,7 +53,7 @@ export function PartsDesk({ remaining, selected, movingPiece, hoverPart, setHove
 
       <p className="absolute left-5" style={{ top: 16, fontFamily: "var(--font-pixel)", fontSize: 7, color: accent, textShadow: "0 1px 0 #000", zIndex: 2 }}>ASSET CARTRIDGES</p>
 
-      <div className="absolute inset-x-0 flex justify-center items-start" style={{ top: 34, gap: "clamp(8px, 1.8vw, 22px)", padding: "0 3%", pointerEvents: "auto" }}>
+      <div className="gm-parts absolute inset-x-0 flex justify-center items-start" style={{ top: 34, gap: "clamp(8px, 1.8vw, 22px)", padding: "0 3%", pointerEvents: "auto" }}>
         {PARTS.map((part, i) => {
           const left = remaining[part.piece];
           const empty = left <= 0;
@@ -66,7 +66,7 @@ export function PartsDesk({ remaining, selected, movingPiece, hoverPart, setHove
               onPointerEnter={() => { if (!movingPiece) setHoverPart(part.piece); }}
               onPointerLeave={() => setHoverPart(hoverPart === part.piece ? null : hoverPart)}
               onPointerDown={(e) => { setHoverPart(part.piece); if (!locked && !empty) onDown(e, part.piece); }}
-              className="relative shrink-0"
+              className="gm-cart relative shrink-0"
               style={{ width: CART, cursor: locked || empty ? "default" : "grab", touchAction: "none", opacity: movingPiece === part.piece ? 0.3 : empty ? 0.4 : 1 }}
             >
               <div aria-hidden="true" style={{ position: "absolute", bottom: -4, left: "6%", right: "6%", height: 12, borderRadius: "50%", background: "radial-gradient(ellipse, rgba(0,0,0,0.7), transparent 70%)", opacity: lift ? 0.4 : 1, transition: "opacity 0.15s" }} />
@@ -88,7 +88,7 @@ export function PartsDesk({ remaining, selected, movingPiece, hoverPart, setHove
 
               {hovered && (
                 <div
-                  className="absolute pointer-events-none"
+                  className="gm-tip absolute pointer-events-none"
                   style={{
                     bottom: "calc(100% + 22px)", width: 230, zIndex: 30,
                     ...(i === 0 ? { left: 0 } : i === PARTS.length - 1 ? { right: 0 } : { left: "50%", transform: "translateX(-50%)" }),
@@ -106,7 +106,7 @@ export function PartsDesk({ remaining, selected, movingPiece, hoverPart, setHove
         })}
 
         {/* Test controls */}
-        <div className="shrink-0 flex flex-col gap-2" style={{ marginLeft: "clamp(6px, 2vw, 28px)", marginTop: 6 }}>
+        <div className="gm-parts-controls shrink-0 flex flex-col gap-2" style={{ marginLeft: "clamp(6px, 2vw, 28px)", marginTop: 6 }}>
           <button
             onClick={() => { if (running) onStop(); else if (!locked) onRun(); }}
             style={{
