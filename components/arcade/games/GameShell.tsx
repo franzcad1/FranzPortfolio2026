@@ -30,6 +30,8 @@ const MOBILE_CSS = `
   .gm-grid6 { grid-template-columns: repeat(6, 1fr); }
   .gm-grid4 { grid-template-columns: repeat(4, 1fr); top: 26px !important; }
   .gm-tip { width: 200px !important; }
+  .gm-action { top: -132px !important; }
+  .gm-action button { font-size: 8px !important; padding: 8px 10px !important; }
   .gm-grid6 > :nth-child(6n+1) .gm-tip, .gm-grid6 > :nth-child(6n+2) .gm-tip, .gm-grid6 > :nth-child(6n+3) .gm-tip,
   .gm-grid4 > :nth-child(4n+1) .gm-tip, .gm-grid4 > :nth-child(4n+2) .gm-tip { left: 0 !important; right: auto !important; transform: none !important; }
   .gm-grid6 > :nth-child(6n+4) .gm-tip, .gm-grid6 > :nth-child(6n+5) .gm-tip, .gm-grid6 > :nth-child(6n) .gm-tip,

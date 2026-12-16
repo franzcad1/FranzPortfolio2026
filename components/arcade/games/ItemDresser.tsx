@@ -37,7 +37,7 @@ export function ItemDresser({ mode, packed, movingId, hoverId, flyingId, accent,
         <div style={{ position: "absolute", inset: "14px 16px 0 16px", borderRadius: 14, background: "repeating-linear-gradient(90deg, rgba(255,255,255,0.05) 0 2px, transparent 2px 6px), linear-gradient(180deg, #efe6d2 0%, #d6c8a6 100%)", boxShadow: "inset 0 8px 18px rgba(0,0,0,0.35), inset 0 0 0 2px rgba(0,0,0,0.2)" }} />
       </div>
 
-      {action && <div style={{ position: "absolute", right: "3%", top: -30, zIndex: 40, pointerEvents: "auto" }}>{action}</div>}
+      {action && <div className="gm-action" style={{ position: "absolute", right: "3%", top: -30, zIndex: 40, pointerEvents: "auto" }}>{action}</div>}
 
       <p className="absolute left-5" style={{ top: 18, fontFamily: "var(--font-pixel)", fontSize: 7, color: "#fff", textShadow: "0 1px 0 #000", zIndex: 2 }}>
         {mode === "pack" ? "YOUR THINGS" : "IN YOUR BAG"}
