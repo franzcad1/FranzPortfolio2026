@@ -18,6 +18,36 @@ interface ShellProps extends GameProps {
   children: React.ReactNode;
 }
 
+// Phone layout overrides. !important is needed because the games style themselves inline.
+const MOBILE_CSS = `
+@media (max-width: 640px) {
+  .gm-wrap { justify-content: flex-start !important; padding: 10px 10px 0 !important; }
+  .gm-hide { display: none !important; }
+  .gm-bubble { max-width: 150px !important; }
+  .gm-bubble p { font-size: 10px !important; }
+
+  .gm-grid6, .gm-grid4 { display: grid !important; justify-items: center; gap: 6px 2px !important; padding: 0 6px !important; }
+  .gm-grid6 { grid-template-columns: repeat(6, 1fr); }
+  .gm-grid4 { grid-template-columns: repeat(4, 1fr); top: 26px !important; }
+  .gm-tip { width: 200px !important; }
+  .gm-grid6 > :nth-child(6n+1) .gm-tip, .gm-grid6 > :nth-child(6n+2) .gm-tip, .gm-grid6 > :nth-child(6n+3) .gm-tip,
+  .gm-grid4 > :nth-child(4n+1) .gm-tip, .gm-grid4 > :nth-child(4n+2) .gm-tip { left: 0 !important; right: auto !important; transform: none !important; }
+  .gm-grid6 > :nth-child(6n+4) .gm-tip, .gm-grid6 > :nth-child(6n+5) .gm-tip, .gm-grid6 > :nth-child(6n) .gm-tip,
+  .gm-grid4 > :nth-child(4n+3) .gm-tip, .gm-grid4 > :nth-child(4n) .gm-tip { left: auto !important; right: 0 !important; transform: none !important; }
+
+  .gm-parts { flex-wrap: wrap; gap: 8px 12px !important; top: 30px !important; }
+  .gm-cart { width: 82px !important; }
+  .gm-parts-controls { flex-direction: row !important; width: 100%; justify-content: center; margin: 0 !important; gap: 6px !important; }
+  .gm-parts-controls button { padding: 9px 7px !important; font-size: 7px !important; }
+  .gm-parts-desk { height: 222px !important; }
+  .gm-ticket { max-width: 128px !important; padding: 6px !important; }
+  .gm-ticket p { font-size: 9px !important; }
+
+  .gm-monitor { width: 124vw !important; max-width: none !important; flex-shrink: 0; }
+  .gm-serp p { font-size: 10.5px !important; line-height: 1.2 !important; }
+}
+`;
+
 export function GameShell({ title, instructions, accentColor, onSkip, backdrop, subtitle, contentWidth = "min(100%, 640px)", children }: ShellProps) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -50,8 +80,9 @@ export function GameShell({ title, instructions, accentColor, onSkip, backdrop, 
       className="absolute inset-0 z-30 overflow-hidden"
       style={{ background: backdrop ? "#0d0d18" : "rgba(5,5,12,0.98)", touchAction: "none" }}
     >
+      <style>{MOBILE_CSS}</style>
       {backdrop}
-      <div className="relative z-10 w-full h-full flex flex-col items-center justify-center px-4">
+      <div className="gm-wrap relative z-10 w-full h-full flex flex-col items-center justify-center px-4">
         <div
           className="flex items-start justify-between mb-4"
           style={{

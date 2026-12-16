@@ -170,6 +170,8 @@ export function BuildGame({ accentColor, onComplete, onSkip }: GameProps) {
     const parts = particlesRef.current;
     const grid = buildGrid(stage, placed);
     const STEP = 1 / 60;
+    // Playback speed only. The physics step is unchanged, so jumps and the trace stay identical.
+    const SPEED = 2;
     let hero: Hero;
     let done = mode === "result";
     if (mode === "run") {
@@ -210,7 +212,7 @@ export function BuildGame({ accentColor, onComplete, onSkip }: GameProps) {
     let last = performance.now();
     let acc = 0;
     const frame = (now: number) => {
-      acc += Math.min(0.05, (now - last) / 1000);
+      acc += Math.min(0.05, (now - last) / 1000) * SPEED;
       last = now;
       while (acc >= STEP) {
         if (!done) {
@@ -335,7 +337,7 @@ export function BuildGame({ accentColor, onComplete, onSkip }: GameProps) {
           )}
 
           {stage.ticket && mode === "build" && (
-            <div className="absolute right-3 top-3" style={{ zIndex: 6, maxWidth: 210, animation: "bg-ticket 4s ease-in-out infinite", background: "#f6e27a", color: "#3b2a0b", padding: "10px 12px", boxShadow: "0 8px 0 rgba(0,0,0,0.35)", border: "2px solid #b98a24" }}>
+            <div className="gm-ticket absolute right-3 top-3" style={{ zIndex: 6, maxWidth: 210, animation: "bg-ticket 4s ease-in-out infinite", background: "#f6e27a", color: "#3b2a0b", padding: "10px 12px", boxShadow: "0 8px 0 rgba(0,0,0,0.35)", border: "2px solid #b98a24" }}>
               <div aria-hidden="true" style={{ position: "absolute", left: "50%", top: -7, width: 36, height: 12, transform: "translateX(-50%)", background: "rgba(255,255,255,0.55)" }} />
               <p style={{ ...px, fontSize: 7, color: "#b02a2a", marginBottom: 4 }}>NEW TICKET</p>
               <p style={{ fontSize: 12, lineHeight: 1.3, fontWeight: 600 }}>{stage.ticket}</p>
@@ -345,7 +347,7 @@ export function BuildGame({ accentColor, onComplete, onSkip }: GameProps) {
           {bubble && (
             <div
               key={bubble.key}
-              className="absolute pointer-events-none"
+              className="gm-bubble absolute pointer-events-none"
               style={{
                 left: `${(bubble.x / COLS) * 100}%`, top: `${((bubble.y - 2) / ROWS) * 100}%`, maxWidth: 230, zIndex: 7,
                 transform: "translate(-50%, -100%)", animation: "bg-bubble 0.3s ease-out forwards",

@@ -12,7 +12,7 @@ interface Props {
   onDown: (e: React.PointerEvent, id: string) => void;
 }
 
-const FOLDER = "clamp(76px, 10.4vw, 104px)";
+const FOLDER = "clamp(66px, 10.4vw, 104px)";
 const TILT = [-3, 2, -1.5, 3];
 
 const CSS = `
@@ -43,7 +43,7 @@ export function FrontDesk({ placed, movingId, selectedId, hoverId, accent, setHo
 
       <div className="absolute inset-x-0 flex items-end justify-center" style={{ top: 30, gap: "clamp(6px, 1.6vw, 22px)", padding: "0 3%", pointerEvents: "auto" }}>
         {/* Appointment monitor */}
-        <div aria-hidden="true" className="relative shrink-0" style={{ width: "clamp(64px, 9vw, 92px)", height: "clamp(58px, 8vw, 82px)", marginBottom: 6 }}>
+        <div aria-hidden="true" className="gm-hide relative shrink-0" style={{ width: "clamp(64px, 9vw, 92px)", height: "clamp(58px, 8vw, 82px)", marginBottom: 6 }}>
           <div style={{ position: "absolute", inset: "0 0 14px 0", background: "#d8d6cc", border: "3px solid #141318", borderRadius: 4, boxShadow: "0 6px 0 rgba(0,0,0,0.4)" }}>
             <div style={{ position: "absolute", inset: 5, background: "#0b1626", animation: "fd-screen 3s ease-in-out infinite" }}>
               {SLOT_LABELS.map((label, i) => (
@@ -105,7 +105,7 @@ export function FrontDesk({ placed, movingId, selectedId, hoverId, accent, setHo
 
               {hovered && (
                 <div
-                  className="absolute pointer-events-none"
+                  className="gm-tip absolute pointer-events-none"
                   style={{
                     bottom: "calc(100% + 24px)", width: 220, zIndex: 30,
                     ...(i === 0 ? { left: 0 } : last ? { right: 0 } : { left: "50%", transform: "translateX(-50%)" }),
@@ -123,7 +123,7 @@ export function FrontDesk({ placed, movingId, selectedId, hoverId, accent, setHo
         })}
 
         {/* Phone */}
-        <div aria-hidden="true" className="relative shrink-0" style={{ width: "clamp(54px, 7vw, 76px)", height: "clamp(44px, 6vw, 62px)", marginBottom: 6 }}>
+        <div aria-hidden="true" className="gm-hide relative shrink-0" style={{ width: "clamp(54px, 7vw, 76px)", height: "clamp(44px, 6vw, 62px)", marginBottom: 6 }}>
           <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: "62%", background: "#2c313a", border: "3px solid #141318", borderRadius: 6, boxShadow: "0 6px 0 rgba(0,0,0,0.4)" }}>
             <div style={{ position: "absolute", left: "18%", right: "18%", top: "26%", height: "40%", background: "repeating-linear-gradient(90deg, #6b7380 0 4px, transparent 4px 7px)" }} />
           </div>

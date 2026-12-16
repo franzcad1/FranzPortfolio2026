@@ -122,7 +122,7 @@ export function ClinicScene({ placed, movingId, selectedId, overSlot, flashSlot,
         <rect x={BX0} y={BY1 - 1.4} width={BX1 - BX0} height={1.4} fill="#1d2933" />
         <circle cx={147} cy={26} r={3.6} fill="#fff" stroke={INK} strokeWidth={0.6} />
         <g style={{ transformOrigin: "147px 26px", animation: "cl-hand 60s linear infinite" }}><rect x={146.7} y={23.2} width={0.6} height={3} fill={INK} /></g>
-        <g style={{ transformOrigin: "147px 26px", animation: `cl-hand ${playing ? 7 : 720}s linear infinite` }}><rect x={146.7} y={24.2} width={0.6} height={2.2} fill="#e04070" /></g>
+        <g style={{ transformOrigin: "147px 26px", animation: `cl-hand ${playing ? 3.5 : 720}s linear infinite` }}><rect x={146.7} y={24.2} width={0.6} height={2.2} fill="#e04070" /></g>
 
         {/* Doors on the back wall */}
         {DOOR_X.map((x, i) => {
@@ -249,7 +249,7 @@ export function ClinicScene({ placed, movingId, selectedId, overSlot, flashSlot,
         ))}
 
         {/* Time of day: the light warms toward evening during playback */}
-        <rect width={VW} height={VH} fill={sunGo ? "#ff7a3a" : "#ffe2a8"} opacity={sunGo ? 0.2 : 0.06} style={{ pointerEvents: "none", transition: "fill 7s linear, opacity 7s linear" }} />
+        <rect width={VW} height={VH} fill={sunGo ? "#ff7a3a" : "#ffe2a8"} opacity={sunGo ? 0.2 : 0.06} style={{ pointerEvents: "none", transition: "fill 3.2s linear, opacity 3.2s linear" }} />
         <rect width={VW} height={VH} fill="url(#cl-vig)" style={{ pointerEvents: "none" }} />
       </svg>
 
@@ -259,7 +259,7 @@ export function ClinicScene({ placed, movingId, selectedId, overSlot, flashSlot,
         return (
           <div
             key={bubble.key}
-            className="absolute pointer-events-none"
+            className="gm-bubble absolute pointer-events-none"
             style={{
               left: `${(pos.x / VW) * 100}%`, top: `${((pos.y - 16 * pos.s - 2) / VH) * 100}%`, maxWidth: 220, zIndex: 5,
               transform: "translate(-50%, -100%)", animation: "cl-bubble 0.3s ease-out forwards",
